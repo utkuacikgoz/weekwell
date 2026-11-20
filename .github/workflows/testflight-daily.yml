@@ -15,8 +15,6 @@
 name: TestFlight daily
 
 on:
-  schedule:
-    - cron: '0 10 * * 1-5' # 10:00 UTC weekdays, skipped when nothing changed
   workflow_dispatch:
 
 permissions:
