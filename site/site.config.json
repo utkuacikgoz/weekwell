@@ -9,5 +9,6 @@
   "mailingAddress": "",
   "governingState": "Delaware",
   "effectiveDate": "September 29, 2026",
+  "appStoreUrl": "https://apps.apple.com/us/app/id6815542789",
   "hostingProvider": "TODO (only needed when server is true): where the API runs, e.g. Fly.io"
 }

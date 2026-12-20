@@ -89,3 +89,14 @@ test('Vercel Web Analytics loads from the same origin, which the CSP allows', ()
     assert.deepEqual(scripts, ['/_vercel/insights/script.js'], f);
   }
 });
+
+test('the site sends visitors to the App Store, with a smart banner on every page', () => {
+  const { appStoreUrl } = JSON.parse(readFileSync(join(here, 'site.config.json'), 'utf8'));
+  const id = appStoreUrl.match(/\/id(\d+)$/)[1];
+  for (const f of pages) assert.match(head[f].html, new RegExp(`<meta name="apple-itunes-app" content="app-id=${id}">`), f);
+  const html = head['index.html'].html;
+  for (const ct of ['site-nav', 'site-hero', 'site-footer']) assert.ok(html.includes(`href="${appStoreUrl}?ct=${ct}"`), ct);
+  assert.doesNotMatch(html, /beta/i);
+  const app = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((n) => n['@type'] === 'MobileApplication');
+  assert.equal(app.downloadUrl, appStoreUrl);
+});
