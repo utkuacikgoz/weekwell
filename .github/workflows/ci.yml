@@ -93,6 +93,8 @@ jobs:
           node-version: 22
       # The same strict build Vercel runs: fails on any TODO value.
       - run: node site/build.mjs
+      # Titles, descriptions, canonicals and sitemap the search metadata depends on.
+      - run: node --test 'site/*.test.mjs'
       # The cancel-screen offer endpoint Vercel serves next to the site (D-050).
       - run: node --test 'api/_lib/*.test.mjs'
 

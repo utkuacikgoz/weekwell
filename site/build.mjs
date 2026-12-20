@@ -40,16 +40,50 @@ const fill = (html) =>
     return v.startsWith('TODO') ? `<mark>[${esc(key)}]</mark>` : esc(v);
   });
 
+// The legal pages change only with a new effective date, so that is their honest sitemap lastmod.
+const legalDate = new Date(`${config.effectiveDate} UTC`).toISOString().slice(0, 10);
+// `updated`: the date this page's content last changed (sitemap lastmod). Bump it when you edit the page.
 const PAGES = [
-  { file: 'index.html', title: 'Weekwell', nav: null, landing: true },
-  { file: 'privacy.html', title: 'Privacy policy', nav: 'Privacy' },
-  { file: 'health-data.html', title: 'Consumer health data privacy policy', nav: 'Health data' },
-  { file: 'terms.html', title: 'Terms of use', nav: 'Terms' },
-  { file: 'support.html', title: 'Support', nav: 'Support' },
-  { file: '404.html', title: 'Page not found', nav: null },
+  {
+    file: 'index.html',
+    title: 'Weekwell · Weekly meal planner and grocery list',
+    description: 'Weekwell plans five dinners and work lunches around your store, budget and time, then builds one grocery list.',
+    nav: null,
+    landing: true,
+    updated: '2026-12-20',
+  },
+  {
+    file: 'privacy.html',
+    title: 'Privacy policy',
+    description: 'What Weekwell collects, why, and where it is kept. Your meal plan stays on your phone, and Apple and RevenueCat handle subscriptions.',
+    nav: 'Privacy',
+    updated: legalDate,
+  },
+  {
+    file: 'health-data.html',
+    title: 'Consumer health data privacy policy',
+    description: 'How Weekwell handles the foods you leave out and your meal goal, which some US state laws treat as consumer health data.',
+    nav: 'Health data',
+    updated: legalDate,
+  },
+  {
+    file: 'terms.html',
+    title: 'Terms of use',
+    description: 'The terms for using Weekwell: it is a planning tool, not medical advice, grocery prices are estimates, and how subscriptions renew.',
+    nav: 'Terms',
+    updated: legalDate,
+  },
+  {
+    file: 'support.html',
+    title: 'Support',
+    description: 'Help with Weekwell: cancel or restore a subscription, ask Apple for a refund, delete your data, or email us.',
+    nav: 'Support',
+    updated: '2026-09-26',
+  },
+  { file: '404.html', title: 'Page not found', description: 'This Weekwell page does not exist.', nav: null },
 ];
 const SITE_NAV = `<a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="support.html">Support</a><a class="nav-cta" href="mailto:${esc(config.supportEmail)}?subject=Weekwell%20beta">Join the beta</a>`;
-const DESCRIPTION = 'Weekwell plans five dinners and work lunches around your store, budget and time, then builds one grocery list.';
+const pagePath = (p) => (p.file === 'index.html' ? '/' : `/${p.file.replace(/\.html$/, '')}`);
 const out = join(here, '_dist');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -70,18 +104,20 @@ for (const page of PAGES) {
   const nav = PAGES.filter((p) => p.nav)
     .map((p) => `<a href="${p.file}"${p.file === page.file ? ' aria-current="page"' : ''}>${p.nav}</a>`)
     .join('');
-  const path = page.file === 'index.html' ? '/' : `/${page.file.replace(/\.html$/, '')}`;
-  const title = page.title === 'Weekwell' ? 'Weekwell · Five dinners, one grocery list' : `${page.title} · Weekwell`;
+  const path = pagePath(page);
+  const title = page.landing ? page.title : `${page.title} · Weekwell`;
+  const canonical = site && page.file !== '404.html' ? site + path : '';
   const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(DESCRIPTION)}">
-${site && page.file !== '404.html' ? `<link rel="canonical" href="${esc(site + path)}">` : ''}
+<meta name="description" content="${esc(page.description)}">
+${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="og:url" content="${esc(canonical)}">` : ''}
+<meta property="og:site_name" content="Weekwell">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(DESCRIPTION)}">
+<meta property="og:description" content="${esc(page.description)}">
 <meta property="og:type" content="website">
 ${site ? `<meta property="og:image" content="${esc(site)}/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">` : ''}
 <meta name="theme-color" content="#1F5C40">
@@ -108,7 +144,7 @@ ${body}
   writeFileSync(join(out, page.file), withAssetVersions(cleanLinks(html)).replace(/\n{2,}/g, '\n'));
 }
 if (site) {
-  const urls = PAGES.filter((p) => p.file !== '404.html').map((p) => `<url><loc>${site}${p.file === 'index.html' ? '/' : `/${p.file.replace(/\.html$/, '')}`}</loc></url>`);
+  const urls = PAGES.filter((p) => p.file !== '404.html').map((p) => `<url><loc>${site}${pagePath(p)}</loc><lastmod>${p.updated}</lastmod></url>`);
   writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>\n`);
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 }
