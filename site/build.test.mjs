@@ -70,3 +70,13 @@ test('the homepage JSON-LD parses and matches the visible FAQ and prices', () =>
   assert.equal(JSON.stringify(graph).includes('Rating'), false, 'no ratings or reviews until real ones exist');
   for (const f of indexable.filter((p) => p !== 'index.html')) assert.doesNotMatch(head[f].html, /ld\+json/, f);
 });
+
+test('every screenshot ships as WebP in a picture, and only one image is high priority', () => {
+  for (const f of indexable) {
+    const html = head[f].html;
+    const imgs = [...html.matchAll(/<img src="\/img\/[^"]+"[^>]*>/g)];
+    const pictures = [...html.matchAll(/<picture><source type="image\/webp" srcset="[^"]*-480\.webp\?v=\w+ 480w, [^"]*-780\.webp\?v=\w+ 780w" sizes="[^"]+"><img [^>]*><\/picture>/g)];
+    assert.equal(pictures.length, imgs.length, f);
+  }
+  assert.equal((head['index.html'].html.match(/fetchpriority="high"/g) ?? []).length, 1);
+});

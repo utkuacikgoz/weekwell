@@ -97,8 +97,25 @@ const site = String(config.siteUrl ?? '').replace(/\/$/, '');
 // new HTML with an old cached stylesheet or screenshot, and these files can be cached for a year.
 const version = (file) => createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
 const cssVersion = version(join(here, 'src/style.css'));
+// Each screenshot also ships as WebP at 480 and 780 px (site/webp.sh). webp.json records the JPEG each
+// copy was made from, so a regenerated screenshot can't go out with last week's WebP.
+const webp = JSON.parse(readFileSync(join(here, 'src/img/webp.json'), 'utf8'));
+for (const jpg of readdirSync(join(here, 'src/img')).filter((f) => f.endsWith('.jpg'))) {
+  if (webp[jpg] !== version(join(here, 'src/img', jpg))) {
+    console.error(`site/src/img/${jpg} has no current WebP copies. Run site/webp.sh.`);
+    process.exit(1);
+  }
+}
+// Rendered width: about 60% of the viewport on phones, at most 320 px on wider screens.
+const SCREENSHOT_SIZES = '(max-width: 900px) 60vw, 320px';
 const withAssetVersions = (html) =>
-  html.replace(/(src|href)="\/img\/([\w.-]+)"/g, (_, attr, name) => `${attr}="/img/${name}?v=${version(join(here, 'src/img', name))}"`);
+  html
+    .replace(/<img src="\/img\/([\w-]+)\.jpg"/g, (tag, name) => {
+      const srcset = [480, 780].map((w) => `/img/${name}-${w}.webp?v=${version(join(here, 'src/img', `${name}-${w}.webp`))} ${w}w`).join(', ');
+      return `<picture><source type="image/webp" srcset="${srcset}" sizes="${SCREENSHOT_SIZES}">${tag}`;
+    })
+    .replace(/(<picture>[^]*?<img [^>]*>)/g, '$1</picture>')
+    .replace(/(src|href)="\/img\/([\w.-]+)"/g, (_, attr, name) => `${attr}="/img/${name}?v=${version(join(here, 'src/img', name))}"`);
 const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 // JSON-LD is data, not script, so the CSP's script-src 'none' doesn't block it. `<` is escaped so copy can't close the tag.
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>`;
