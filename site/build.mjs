@@ -174,6 +174,7 @@ ${page.file === '404.html' ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/style.css?v=${cssVersion}">
+<script defer src="/_vercel/insights/script.js"></script>
 ${page.landing && site ? landingSchema(body, page.description) : ''}
 </head>
 <body>
