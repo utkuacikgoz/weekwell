@@ -16,6 +16,7 @@ import { Wordmark } from '../components/Wordmark';
 import { GOAL_COPY, householdCopy, timeCopy } from '../copy';
 import { canChangePlan } from '../services/access';
 import { resumable } from '../services/cooking';
+import { maybeAskForReview } from '../services/review';
 import { useStore } from '../state/store';
 import { MIN_TOUCH, color, radius, space } from '../theme/tokens';
 
@@ -66,6 +67,13 @@ export default function Week() {
     const t = setTimeout(clearJustCooked, 4500);
     return () => clearTimeout(t);
   }, [justCooked, clearJustCooked]);
+  // Back on the week after cooking: a success moment, so the one place we may ask for a rating.
+  useEffect(() => {
+    if (!justCooked || !data.plan) return;
+    const cooked = data.plan.dinners.filter((d) => cookedIds.includes(d.id)).length;
+    const t = setTimeout(() => void maybeAskForReview(cooked), 1500);
+    return () => clearTimeout(t);
+  }, [justCooked, data.plan, cookedIds]);
   const plan = data.plan;
   if (!plan) return <Redirect href="/onboarding" />;
 
