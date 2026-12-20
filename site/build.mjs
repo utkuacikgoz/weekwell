@@ -99,6 +99,32 @@ const version = (file) => createHash('sha256').update(readFileSync(file)).digest
 const cssVersion = version(join(here, 'src/style.css'));
 const withAssetVersions = (html) =>
   html.replace(/(src|href)="\/img\/([\w.-]+)"/g, (_, attr, name) => `${attr}="/img/${name}?v=${version(join(here, 'src/img', name))}"`);
+const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+// JSON-LD is data, not script, so the CSP's script-src 'none' doesn't block it. `<` is escaped so copy can't close the tag.
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>`;
+/** Organization, WebSite, the app with its plans, and the FAQ exactly as the page shows it. */
+const landingSchema = (body, description) => {
+  const plans = [...body.matchAll(/<div class="plan[^"]*">.*?<b>(\w+)<\/b><p class="price">\$([\d.]+)/g)];
+  const faq = [...body.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
+  if (plans.length !== 3 || faq.length === 0) throw new Error('landing page pricing or FAQ markup changed; update landingSchema');
+  return jsonLd([
+    { '@type': 'Organization', '@id': `${site}/#org`, name: config.company, url: `${site}/`, logo: `${site}/icon-512.png`, email: config.supportEmail },
+    { '@type': 'WebSite', '@id': `${site}/#website`, name: 'Weekwell', url: `${site}/`, publisher: { '@id': `${site}/#org` } },
+    {
+      '@type': 'MobileApplication',
+      name: 'Weekwell',
+      operatingSystem: 'iOS',
+      applicationCategory: 'LifestyleApplication',
+      description,
+      publisher: { '@id': `${site}/#org` },
+      offers: plans.map(([, name, price]) => ({ '@type': 'Offer', name, price, priceCurrency: 'USD' })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map(([, q, a]) => ({ '@type': 'Question', name: text(q), acceptedAnswer: { '@type': 'Answer', text: text(a) } })),
+    },
+  ]);
+};
 for (const page of PAGES) {
   const body = fill(readFileSync(join(here, 'src', page.file), 'utf8'));
   const nav = PAGES.filter((p) => p.nav)
@@ -131,6 +157,7 @@ ${page.file === '404.html' ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/style.css?v=${cssVersion}">
+${page.landing && site ? landingSchema(body, page.description) : ''}
 </head>
 <body>
 <header class="site"><a class="wordmark" href="index.html" aria-label="Weekwell home">Week<em>well</em></a><nav aria-label="Site">${page.landing ? SITE_NAV : nav}</nav></header>

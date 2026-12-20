@@ -55,3 +55,18 @@ test('the sitemap lists exactly the canonical URLs, each with a date', () => {
   assert.deepEqual(locs.map((m) => m[1]).sort(), indexable.map((f) => head[f].canonical).sort());
   for (const [, loc, date] of locs) assert.ok(!Number.isNaN(Date.parse(date)) && Date.parse(date) <= Date.now(), `${loc} lastmod ${date}`);
 });
+
+test('the homepage JSON-LD parses and matches the visible FAQ and prices', () => {
+  const html = head['index.html'].html;
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1);
+  const graph = JSON.parse(blocks[0][1])['@graph'];
+  const byType = Object.fromEntries(graph.map((n) => [n['@type'], n]));
+  assert.deepEqual(Object.keys(byType).sort(), ['FAQPage', 'MobileApplication', 'Organization', 'WebSite']);
+  const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const visible = [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary>/g)].map((m) => strip(m[1]));
+  assert.deepEqual(byType.FAQPage.mainEntity.map((q) => q.name), visible);
+  for (const offer of byType.MobileApplication.offers) assert.ok(html.includes(`$${offer.price}<small>`), `${offer.name} $${offer.price} not on the page`);
+  assert.equal(JSON.stringify(graph).includes('Rating'), false, 'no ratings or reviews until real ones exist');
+  for (const f of indexable.filter((p) => p !== 'index.html')) assert.doesNotMatch(head[f].html, /ld\+json/, f);
+});
