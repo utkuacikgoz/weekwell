@@ -1,0 +1,72 @@
+// node --test site — builds the site and checks the search metadata that is easy to break.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+const here = import.meta.dirname;
+execFileSync(process.execPath, [join(here, 'build.mjs')], { stdio: 'pipe' });
+const dist = join(here, '_dist');
+const read = (f) => readFileSync(join(dist, f), 'utf8');
+const pages = ['index.html', 'privacy.html', 'health-data.html', 'terms.html', 'support.html', '404.html'];
+const meta = (html, re) => html.match(re)?.[1];
+const head = Object.fromEntries(
+  pages.map((f) => {
+    const html = read(f);
+    return [f, {
+      html,
+      title: meta(html, /<title>([^<]*)<\/title>/),
+      description: meta(html, /<meta name="description" content="([^"]*)">/),
+      canonical: meta(html, /<link rel="canonical" href="([^"]*)">/),
+      ogUrl: meta(html, /<meta property="og:url" content="([^"]*)">/),
+    }];
+  }),
+);
+const indexable = pages.filter((f) => f !== '404.html');
+
+test('titles fit in 60 characters and descriptions in 160', () => {
+  for (const [f, h] of Object.entries(head)) {
+    assert.ok(h.title && h.title.length <= 60, `${f} title: ${h.title}`);
+    assert.ok(h.description && h.description.length <= 160, `${f} description: ${h.description}`);
+  }
+});
+
+test('titles and descriptions are unique per page', () => {
+  for (const key of ['title', 'description']) {
+    const values = pages.map((f) => head[f][key]);
+    assert.equal(new Set(values).size, values.length, `duplicate ${key}`);
+  }
+});
+
+test('every indexable page has an absolute https canonical that og:url repeats', () => {
+  for (const f of indexable) {
+    const { canonical, ogUrl } = head[f];
+    assert.match(canonical ?? '', /^https:\/\/[^/]+\/[a-z-]*$/, f);
+    assert.equal(ogUrl, canonical, f);
+  }
+  assert.equal(head['404.html'].canonical, undefined);
+  assert.match(head['404.html'].html, /<meta name="robots" content="noindex">/);
+});
+
+test('the sitemap lists exactly the canonical URLs, each with a date', () => {
+  const xml = read('sitemap.xml');
+  const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)];
+  assert.deepEqual(locs.map((m) => m[1]).sort(), indexable.map((f) => head[f].canonical).sort());
+  for (const [, loc, date] of locs) assert.ok(!Number.isNaN(Date.parse(date)) && Date.parse(date) <= Date.now(), `${loc} lastmod ${date}`);
+});
+
+test('the homepage JSON-LD parses and matches the visible FAQ and prices', () => {
+  const html = head['index.html'].html;
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1);
+  const graph = JSON.parse(blocks[0][1])['@graph'];
+  const byType = Object.fromEntries(graph.map((n) => [n['@type'], n]));
+  assert.deepEqual(Object.keys(byType).sort(), ['FAQPage', 'MobileApplication', 'Organization', 'WebSite']);
+  const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const visible = [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary>/g)].map((m) => strip(m[1]));
+  assert.deepEqual(byType.FAQPage.mainEntity.map((q) => q.name), visible);
+  for (const offer of byType.MobileApplication.offers) assert.ok(html.includes(`$${offer.price}<small>`), `${offer.name} $${offer.price} not on the page`);
+  assert.equal(JSON.stringify(graph).includes('Rating'), false, 'no ratings or reviews until real ones exist');
+  for (const f of indexable.filter((p) => p !== 'index.html')) assert.doesNotMatch(head[f].html, /ld\+json/, f);
+});
