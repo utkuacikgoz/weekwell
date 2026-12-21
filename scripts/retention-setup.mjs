@@ -7,7 +7,7 @@
  *   node scripts/retention-setup.mjs <sandbox|production> messages       # upload both messages
  *   node scripts/retention-setup.mjs <env> status                        # message states, default messages, URL
  *   node scripts/retention-setup.mjs <env> defaults                      # default message for all 3 plans (after APPROVED)
- *   node scripts/retention-setup.mjs <env> url https://weekwell.pro/api/apple/retention
+ *   node scripts/retention-setup.mjs <env> url https://www.weekwell.pro/api/apple/retention
  *   node scripts/retention-setup.mjs sandbox perf-test <originalTransactionId>
  *   node scripts/retention-setup.mjs sandbox perf-result <requestId>
  *
@@ -67,7 +67,7 @@ switch (command) {
     for (const p of Object.values(PRODUCTS)) show(`default ${p}`, await api('PUT', `/default/${p}/${LOCALE}`, { messageIdentifier: MESSAGES.default.id }));
     break;
   case 'url':
-    if (!arg?.startsWith('https://')) die('Give the https URL, e.g. https://weekwell.pro/api/apple/retention');
+    if (!arg?.startsWith('https://')) die('Give the https URL, e.g. https://www.weekwell.pro/api/apple/retention');
     show('realtime url', await api('PUT', '/realtime/url', { realtimeURL: arg }));
     break;
   case 'perf-test':

@@ -8,21 +8,29 @@ The step-by-step order is in [`submission-checklist.md`](submission-checklist.md
 
 | Field | Value |
 |---|---|
-| Name (≤30) | Weekwell |
-| Subtitle (≤30) | Five dinners, one grocery list |
+| Name (≤30) | Weekwell: Budget Meal Planner (29). Live until now: "Weekwell : Dinner Planner", which ranked about #175 for "dinner planner" and outside the top 190 for "meal planner" (iTunes Search API, US, 2026-12-20). |
+| Subtitle (≤30) | Weekly dinners & grocery list (29) |
 | Primary category | Food & Drink |
 | Secondary category | (none: Health & Fitness could read as a health claim) |
 | Age rating | 4+ (answer "None" to every content question) |
 | Price | Free, with in-app subscriptions |
-| Support URL | https://weekwell.pro/support |
-| Marketing URL | https://weekwell.pro |
-| Privacy Policy URL | https://weekwell.pro/privacy |
-| Terms of use (EULA) | https://weekwell.pro/terms. Add this link to the end of the description, or set a custom EULA under App Information → License Agreement. |
-| Copyright | 2026 Belevate LLC |
+| Support URL | https://www.weekwell.pro/support |
+| Marketing URL | https://www.weekwell.pro |
+| Privacy Policy URL | https://www.weekwell.pro/privacy |
+| Terms of use (EULA) | https://www.weekwell.pro/terms. Add this link to the end of the description, or set a custom EULA under App Information → License Agreement. |
+| Copyright | 2026 Bosphorus Elevate LLC |
 
 ## Promotional text (≤170, can change without a new build)
 
-> Plan five weeknight dinners and two lunch preps around your store, budget and time. Get one grocery list, by aisle, with estimated prices. First week free.
+> Plan five dinners and two lunch preps around your store, budget and cooking time, then shop from one grocery list with estimated prices. First week free.
+
+## Availability
+
+**United States only.** Weekwell plans for Trader Joe's and Walmart in the US, with prices in US dollars. In other storefronts it can't plan a week, so people there would download it and leave a 1-star review. App Store Connect → Pricing and Availability → Countries or Regions: select only United States.
+
+## What's New (each version)
+
+Name what changed for the person using the app, one line per change, and nothing generic. Leave out "bug fixes and improvements", "better stability" and the like. Example: "Plan your week even with Location Services turned off."
 
 ## Description (≤4000)
 
@@ -56,16 +64,16 @@ The step-by-step order is in [`submission-checklist.md`](submission-checklist.md
 >
 > Prices are estimates and can differ in store. Protein values are estimates from typical ingredient values, not medical or dietary advice. If you have an allergy, always read package labels. Weekwell isn't affiliated with Trader Joe's or Walmart.
 >
-> Terms of use: https://weekwell.pro/terms
-> Privacy policy: https://weekwell.pro/privacy
+> Terms of use: https://www.weekwell.pro/terms
+> Privacy policy: https://www.weekwell.pro/privacy
 
 ## Keywords (≤100, comma-separated, no spaces)
 
 ```
-meal plan,weekly dinners,grocery list,meal prep,high protein,budget,dinner ideas,lunch prep,recipes
+plan,prep,lunch,recipe,protein,cheap,family,easy,cook,shopping,menu,ideas,carb,gluten,dairy,store
 ```
 
-99 characters. Retailer names are left out on purpose: they're trademarks, and the name and description already cover search.
+97 characters, 16 words. Apple already indexes every word in the name and subtitle (weekwell, budget, meal, planner, weekly, dinners, grocery, list), so none of them appear here; repeating them wastes space. Single words, because Apple combines them across fields ("lunch" + "prep", "meal" + "plan"). Each one traces to a feature: lunch preps, recipes, the high protein, low carb, family friendly and low effort goals, cooking mode, the shopping list, dairy and gluten exclusions, and the store you shop at. Retailer names stay out on purpose: they're other companies' trademarks.
 
 ## Screenshots
 
