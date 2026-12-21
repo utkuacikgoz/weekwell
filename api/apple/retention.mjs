@@ -1,5 +1,5 @@
 /**
- * Get Retention Message endpoint (D-050): POST https://weekwell.pro/api/apple/retention
+ * Get Retention Message endpoint (D-050): POST https://www.weekwell.pro/api/apple/retention
  * Apple calls this when a subscriber may cancel; see api/_lib/retention.mjs.
  */
 import { handleRetentionRequest, loadRetentionConfig } from '../_lib/retention.mjs';

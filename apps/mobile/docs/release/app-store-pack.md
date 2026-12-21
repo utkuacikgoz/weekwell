@@ -14,10 +14,10 @@ The step-by-step order is in [`submission-checklist.md`](submission-checklist.md
 | Secondary category | (none: Health & Fitness could read as a health claim) |
 | Age rating | 4+ (answer "None" to every content question) |
 | Price | Free, with in-app subscriptions |
-| Support URL | https://weekwell.pro/support |
-| Marketing URL | https://weekwell.pro |
-| Privacy Policy URL | https://weekwell.pro/privacy |
-| Terms of use (EULA) | https://weekwell.pro/terms. Add this link to the end of the description, or set a custom EULA under App Information → License Agreement. |
+| Support URL | https://www.weekwell.pro/support |
+| Marketing URL | https://www.weekwell.pro |
+| Privacy Policy URL | https://www.weekwell.pro/privacy |
+| Terms of use (EULA) | https://www.weekwell.pro/terms. Add this link to the end of the description, or set a custom EULA under App Information → License Agreement. |
 | Copyright | 2026 Belevate LLC |
 
 ## Promotional text (≤170, can change without a new build)
@@ -56,8 +56,8 @@ The step-by-step order is in [`submission-checklist.md`](submission-checklist.md
 >
 > Prices are estimates and can differ in store. Protein values are estimates from typical ingredient values, not medical or dietary advice. If you have an allergy, always read package labels. Weekwell isn't affiliated with Trader Joe's or Walmart.
 >
-> Terms of use: https://weekwell.pro/terms
-> Privacy policy: https://weekwell.pro/privacy
+> Terms of use: https://www.weekwell.pro/terms
+> Privacy policy: https://www.weekwell.pro/privacy
 
 ## Keywords (≤100, comma-separated, no spaces)
 
