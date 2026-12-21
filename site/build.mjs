@@ -82,7 +82,9 @@ const PAGES = [
   },
   { file: '404.html', title: 'Page not found', description: 'This Weekwell page does not exist.', nav: null },
 ];
-const SITE_NAV = `<a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="support.html">Support</a><a class="nav-cta" href="mailto:${esc(config.supportEmail)}?subject=Weekwell%20beta">Join the beta</a>`;
+const SITE_NAV = `<a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="support.html">Support</a><a class="nav-cta" href="${esc(config.appStoreUrl)}?ct=site-nav">Get the app</a>`;
+const appStoreId = String(config.appStoreUrl).match(/\/id(\d+)/)?.[1];
+if (!appStoreId) throw new Error('site.config.json appStoreUrl must end in /id<number>');
 const pagePath = (p) => (p.file === 'index.html' ? '/' : `/${p.file.replace(/\.html$/, '')}`);
 const out = join(here, '_dist');
 rmSync(out, { recursive: true, force: true });
@@ -131,6 +133,7 @@ const landingSchema = (body, description) => {
       '@type': 'MobileApplication',
       name: 'Weekwell',
       operatingSystem: 'iOS',
+      downloadUrl: config.appStoreUrl,
       applicationCategory: 'LifestyleApplication',
       description,
       publisher: { '@id': `${site}/#org` },
@@ -164,6 +167,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="
 <meta property="og:type" content="website">
 ${site ? `<meta property="og:image" content="${esc(site)}/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">` : ''}
 <meta name="theme-color" content="#1F5C40">
+<meta name="apple-itunes-app" content="app-id=${appStoreId}">
 ${page.file === '404.html' ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
