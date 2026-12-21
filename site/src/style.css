@@ -55,6 +55,7 @@ main.landing > section { max-width: 1120px; margin-inline: auto; padding-inline:
 
 /* device frame around a real screenshot */
 .device { margin: 0; border: 10px solid #0B2217; border-radius: 42px; overflow: hidden; background: #0B2217; box-shadow: 0 40px 80px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); aspect-ratio: 390 / 844; }
+.device picture { display: contents; }
 .device img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; padding-block: 40px 72px; }
