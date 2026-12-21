@@ -102,7 +102,7 @@ type Slide = { name: string; bg: string; ink: string; accent: string; kicker: st
 const SLIDES: Slide[] = [
   {
     name: '01-dinner-sorted', bg: C.sun, ink: C.deep, accent: C.white, kicker: 'Weekwell',
-    title: ['Dinner,', 'sorted.'], sub: 'Five weeknight dinners and one grocery list, planned in two minutes.',
+    title: ['Dinner,', 'sorted.'], sub: 'Five weeknight dinners and one grocery list, planned for your week.',
     body: (w, h, p) =>
       plate(p[0], w * 0.44, `left:${-w * 0.1}px;top:${h * 0.52}px`) +
       plate(p[1], w * 0.3, `left:${w * 0.02}px;top:${h * 0.8}px`) +

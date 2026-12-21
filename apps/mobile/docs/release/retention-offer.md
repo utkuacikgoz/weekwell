@@ -8,7 +8,7 @@ When a subscriber taps **Cancel Subscription** in Settings, Apple shows a Confir
 
 Yearly subscribers (and everyone, whenever our endpoint doesn't answer) see the default message instead: **Your week is already planned** / Five dinners and one grocery list, sorted every week.
 
-Nothing changes in the app itself. It's configured through Apple's Retention Messaging API and one endpoint on the website: `POST https://weekwell.pro/api/apple/retention` (`api/apple/retention.mjs`). The endpoint checks that each request is signed by Apple (the certificate chain must end in Apple Root CA G3), then answers with the offer, signed with our In-App Purchase key. It stores nothing.
+Nothing changes in the app itself. It's configured through Apple's Retention Messaging API and one endpoint on the website: `POST https://www.weekwell.pro/api/apple/retention` (`api/apple/retention.mjs`). The endpoint checks that each request is signed by Apple (the certificate chain must end in Apple Root CA G3), then answers with the offer, signed with our In-App Purchase key. It stores nothing.
 
 Retention messages show on iOS 15.1 or later.
 
@@ -45,7 +45,7 @@ export APPLE_IAP_PRIVATE_KEY="$(cat ~/Downloads/SubscriptionKey_XXXXXXXXXX.p8)"
 # Sandbox
 node scripts/retention-setup.mjs sandbox messages
 node scripts/retention-setup.mjs sandbox defaults
-node scripts/retention-setup.mjs sandbox url https://weekwell.pro/api/apple/retention
+node scripts/retention-setup.mjs sandbox url https://www.weekwell.pro/api/apple/retention
 # Subscribe with a sandbox account on a TestFlight build, then use that subscription's
 # original transaction id (RevenueCat → customer → transactions):
 node scripts/retention-setup.mjs sandbox perf-test 2000000XXXXXXXXX
@@ -55,7 +55,7 @@ node scripts/retention-setup.mjs sandbox perf-result <requestId from the line ab
 node scripts/retention-setup.mjs production messages
 node scripts/retention-setup.mjs production status        # wait until both are APPROVED
 node scripts/retention-setup.mjs production defaults
-node scripts/retention-setup.mjs production url https://weekwell.pro/api/apple/retention
+node scripts/retention-setup.mjs production url https://www.weekwell.pro/api/apple/retention
 ```
 
 To test on a device, sign in with a sandbox account, subscribe to Monthly, then open Settings → your name → Subscriptions → Weekwell → Cancel Subscription. You should see the offer.
