@@ -13,6 +13,12 @@ const ACCEPTED = {
   // @expo/code-signing-certificates, the build tooling that signs update manifests. It runs on the
   // build machine and is not in the app bundle; Weekwell doesn't use signed EAS Updates. Added 2026-10-02.
   'https://github.com/advisories/GHSA-86w9-cpqp-85rv': 'node-forge in Expo build tooling only',
+  // decode-uri-component <=0.5.0 (quadratic-time decoding of percent-encoded runs): reached through
+  // expo-router 57 → query-string 7, which parses the app's own route and deep-link URLs on the
+  // phone. A crafted link can at worst slow that one device; nothing server-side uses it. The only
+  // fixed version is ESM-only and query-string 7 require()s it, so the fix is expo-router 58.
+  // Remove this entry with the Expo SDK 58 upgrade. Added 2026-12-20.
+  'https://github.com/advisories/GHSA-qr28-fpjm-wq7f': 'decode-uri-component in expo-router 57 on-device URL parsing; fixed by SDK 58',
 };
 
 let raw;

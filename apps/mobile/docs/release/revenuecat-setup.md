@@ -26,7 +26,7 @@ The code expects the setup below. The names must match exactly, because they're 
 5. **Paywall (D-051):** open **Paywalls**, create one for the `default` offering, and publish it. The app shows it to anyone without an active plan. Apple requires it to show:
    - each plan's price and period
    - the free week and what it costs afterwards
-   - links to the Terms (`https://weekwell.pro/terms`) and the Privacy Policy (`https://weekwell.pro/privacy`)
+   - links to the Terms (`https://www.weekwell.pro/terms`) and the Privacy Policy (`https://www.weekwell.pro/privacy`)
    - a Restore Purchases button
 
    You can change it later without an app update.
