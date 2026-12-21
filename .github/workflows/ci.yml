@@ -101,7 +101,8 @@ jobs:
   e2e:
     needs: changes
     if: github.event_name == 'pull_request' && (needs.changes.outputs.app == 'true' || needs.changes.outputs.api == 'true')
-    runs-on: ubuntu-latest
+    # Pinned: the Playwright version in use refuses Ubuntu 26.04, which ubuntu-latest now is.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
