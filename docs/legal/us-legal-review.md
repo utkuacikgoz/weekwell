@@ -10,7 +10,7 @@ Status key: ✅ addressed in the texts or code · ⚠️ needs a decision or con
 
 ## Publisher details (`site/site.config.json`)
 
-Set 2026-09-26 (D-042): Belevate LLC, Delaware, hello@weekwell.pro, effective September 26, 2026. The site is on Vercel at https://weekwell.pro. The mailing address is still empty; its lines are hidden until it's set.
+Set 2026-09-26 (D-042): Belevate LLC (corrected 2026-12-20 to the legal name, Bosphorus Elevate LLC, as on the App Store listing), Delaware, hello@weekwell.pro, effective September 26, 2026. The site is on Vercel at https://weekwell.pro. The mailing address is still empty; its lines are hidden until it's set.
 
 ## Before publishing: fill in `site/site.config.json`
 

@@ -3,7 +3,7 @@
   "_server": "false for the pilot (D-039: no Weekwell server; data stays on the phone). Set true when the API is hosted; hostingProvider is then required.",
   "server": false,
   "siteUrl": "https://www.weekwell.pro",
-  "company": "Belevate LLC",
+  "company": "Bosphorus Elevate LLC",
   "supportEmail": "hello@weekwell.pro",
   "privacyEmail": "hello@weekwell.pro",
   "mailingAddress": "",
