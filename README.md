@@ -41,7 +41,7 @@ The app is built end to end, **but nothing is approved and it is not ready to su
 packages/domain/   @weekwell/domain: canonical schemas, recipe/price fixtures, planner, pricing,
                    swaps, entitlement + access policy, analytics taxonomy, model-output contract;
                    /server: webhook verification, owner-scoped store, jobs, log redaction
-apps/mobile/       Expo SDK 57 + Expo Router app (on-device by default; API-connected when configured)
+apps/mobile/       Expo SDK 58 + Expo Router app (on-device by default; API-connected when configured)
 apps/api/          Hono on Node 22: auth, plans, jobs, prices, entitlements, webhooks, export, deletion
 ```
 

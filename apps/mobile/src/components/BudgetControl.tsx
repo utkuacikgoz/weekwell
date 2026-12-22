@@ -1,6 +1,6 @@
 import { BUDGET_MAX, BUDGET_MIN, BUDGET_STEP, servingsFor, type HouseholdSize } from '@weekwell/domain';
 import { useEffect, useRef, useState } from 'react';
-import { InputAccessoryView, Keyboard, Platform, Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { InputAccessoryView, Keyboard, Platform, Pressable, StyleSheet, TextInput, useWindowDimensions, View, type TextInputInstance } from 'react-native';
 import { MIN_TOUCH, color, radius, space, type as typeScale } from '../theme/tokens';
 import { ChoiceGroup } from './Segmented';
 import { Text, useTextScale } from './Text';
@@ -54,7 +54,7 @@ export function BudgetControl({ value, onChange, householdSize, householdKnown =
 
   // Tapping Custom puts the cursor in the field.
   const [focusInput, setFocusInput] = useState(false);
-  const input = useRef<TextInput>(null);
+  const input = useRef<TextInputInstance>(null);
   useEffect(() => {
     if (focusInput) input.current?.focus();
   }, [focusInput]);
