@@ -6,7 +6,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { audit } from './audit';
-import { $, buildWeek } from './helpers';
+import { $, buildWeek, openGrocery } from './helpers';
 
 const OUT = 'docs/review/v3/week';
 const REVIEW = process.env.REVIEW === '1';
@@ -99,7 +99,7 @@ test.describe('recording', () => {
     await page.waitForTimeout(1500);
     await $(page, 'about-done').click();
     await page.waitForTimeout(600);
-    await $(page, 'open-grocery').click();
+    await openGrocery(page);
     await page.waitForTimeout(1500);
     const video = page.video();
     await context.close();

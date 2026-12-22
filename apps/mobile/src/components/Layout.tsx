@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MIN_TOUCH, color, space } from '../theme/tokens';
 import { Text } from './Text';
@@ -14,7 +14,7 @@ import { Text } from './Text';
  */
 export function Screen({ children, footer, footerRow, overlay, testID, scrollToTopKey, scrollToY }: { children: ReactNode; footer?: ReactNode; footerRow?: boolean; overlay?: ReactNode; testID?: string; scrollToTopKey?: unknown; scrollToY?: number }) {
   const insets = useSafeAreaInsets();
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
   // Measured bar height: toasts sit just above it. (A percentage offset isn't honoured on iOS and put the toast behind the action.)
   const [footerH, setFooterH] = useState(0);
   // Bring a result (e.g. a swap confirmation at the top) into view after an action lower on the page.

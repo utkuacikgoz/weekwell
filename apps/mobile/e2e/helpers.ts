@@ -22,15 +22,30 @@ export async function onboard(
     }
     await $(page, 'budget-done').click();
   }
-  await $(page, 'continue').click();
+  await next(page, 'week');
   // Step 2: goal (default High protein), time, people
   if (opts.time) await $(page, `time-${opts.time}`).click();
   if (opts.household) await $(page, `household-${opts.household}`).click();
-  await $(page, 'continue').click();
+  await next(page, 'exclusions');
   // Step 3: foods to leave out
   for (const e of opts.exclusions ?? []) await $(page, `exclusion-${e}`).click();
-  await $(page, 'continue').click();
+  await next(page, 'review');
   await expect($(page, 'generate')).toBeVisible();
+}
+
+/**
+ * Tap Continue and wait for the next step. On web the outgoing screen stays visible for a frame or
+ * two after the push (expo-router 58), so a tap right away can land on its Continue, which then hides.
+ */
+export async function next(page: Page, step: 'week' | 'exclusions' | 'review') {
+  await $(page, 'continue').click();
+  await expect(page).toHaveURL(new RegExp(`/onboarding/${step}(\\?|$)`));
+}
+
+/** Open the grocery list from the week and wait for it (see `next` for why). */
+export async function openGrocery(page: Page) {
+  await $(page, 'open-grocery').click();
+  await expect(page).toHaveURL(/\/grocery(\?|$)/);
 }
 
 /** Setup 1 is a sentence (D-040 SB3): tap the store blank, then pick in the sheet, which closes on choice. */

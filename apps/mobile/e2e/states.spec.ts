@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { $, buildWeek, onboard, visibleText } from './helpers';
+import { $, buildWeek, onboard, visibleText, openGrocery } from './helpers';
 
 test('a failed price check never shows a total', async ({ page }) => {
   await buildWeek(page, { query: 'prices=unavailable' });
@@ -12,7 +12,7 @@ test('a failed price check never shows a total', async ({ page }) => {
 test('partial prices withhold the total and mark missing items', async ({ page }) => {
   await buildWeek(page, { query: 'prices=partial' });
   await expect($(page, 'price-notice')).toContainText('Total unavailable');
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await expect(page.getByText('No price').filter({ visible: true }).first()).toBeVisible();
 });
 
@@ -25,7 +25,7 @@ test('stale prices are labelled as older estimates', async ({ page }) => {
 
 test('a user can inspect pricing caveats in the list', async ({ page }) => {
   await buildWeek(page, { query: 'prices=fresh' });
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await expect($(page, 'price-kind')).toHaveText('estimate');
   await expect($(page, 'price-notice')).toHaveCount(0);
   await $(page, 'price-about').click();

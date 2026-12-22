@@ -9,7 +9,7 @@
  * FOOTER_SHOTS=1 saves each case to qa-artifacts/tmp/footer/.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { $, buildWeek, onboard, pickStore } from './helpers';
+import { $, buildWeek, onboard, pickStore, openGrocery } from './helpers';
 
 type Case = { name: string; open: (page: Page, q: string) => Promise<void> };
 
@@ -26,7 +26,7 @@ const CASES: Case[] = [
     name: 'grocery',
     open: async (page, q) => {
       await buildWeek(page, { query: q });
-      await $(page, 'open-grocery').click();
+      await openGrocery(page);
       await expect($(page, 'grocery-screen')).toBeVisible();
     },
   },

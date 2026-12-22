@@ -4,7 +4,7 @@
  */
 import { expect, test } from '@playwright/test';
 import { audit } from './audit';
-import { $, buildWeek, onboard } from './helpers';
+import { $, buildWeek, onboard, openGrocery } from './helpers';
 
 test('use my location fills in the nearest store', async ({ page }) => {
   await page.goto('/onboarding?nearby=found');
@@ -50,7 +50,7 @@ test('after the first plan, one sheet asks when you shop; it never comes back', 
 
 test('shopping day screen: lock-screen preview of the real reminder, then it’s on', async ({ page }) => {
   await buildWeek(page, { query: 'nearby=found' });
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await $(page, 'grocery-remind').click();
   await $(page, 'shopping-day-0').click();
   await $(page, 'shopping-hour-9').click();

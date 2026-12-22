@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { $, buildWeek, onboard, visibleText, findTimerStep, addFoods, CONFLICT_FOODS } from './helpers';
+import { $, buildWeek, onboard, visibleText, findTimerStep, addFoods, CONFLICT_FOODS, openGrocery } from './helpers';
 
 test('a new user builds a plan in under two minutes', async ({ page }) => {
   const start = Date.now();
@@ -63,7 +63,7 @@ test('an allergy conflict is shown before generation and blocks it', async ({ pa
 
 test('check off and undo a grocery item; state survives a reload', async ({ page }) => {
   await buildWeek(page);
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await expect($(page, 'checked-count')).toContainText('0 of');
   const item = page.locator('[data-testid^="item-"]:visible').first();
   await item.click();
@@ -77,7 +77,7 @@ test('check off and undo a grocery item; state survives a reload', async ({ page
 
 test('grocery items map back to their meals', async ({ page }) => {
   await buildWeek(page);
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await page.locator('[data-testid^="used-in-"]:visible').first().click();
   const sheet = $(page, 'used-in-sheet');
   await expect(sheet).toBeVisible();
@@ -90,7 +90,7 @@ test('grocery items map back to their meals', async ({ page }) => {
 
 test('checking an item offers a quick undo', async ({ page }) => {
   await buildWeek(page);
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   const item = page.locator('[data-testid^="item-"]:visible').first();
   await item.click();
   await expect($(page, 'check-toast')).toBeVisible();

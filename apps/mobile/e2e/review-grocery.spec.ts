@@ -2,7 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { audit } from './audit';
-import { $, buildWeek } from './helpers';
+import { $, buildWeek, openGrocery } from './helpers';
 
 const OUT = 'docs/review/v3/grocery';
 const REVIEW = process.env.REVIEW === '1';
@@ -12,7 +12,7 @@ const items = (page: Page) => page.locator('[data-testid^="item-"]:visible');
 
 async function openList(page: Page, query = 'today=wed') {
   await buildWeek(page, { query });
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await expect($(page, 'grocery-screen')).toBeVisible();
 }
 
