@@ -12,11 +12,10 @@
 # Signing is Xcode "automatic" with the API key (-allowProvisioningUpdates), so there is no
 # certificate or profile to manage by hand. The key file lives only in the runner's temp dir.
 # UNVERIFIED until the first run: written without a Mac or Apple account to test against.
-name: TestFlight daily
+name: TestFlight
 
+# Manual only: Actions, TestFlight, Run workflow. The daily schedule was removed.
 on:
-  schedule:
-    - cron: '0 10 * * 1-5' # 10:00 UTC weekdays, skipped when nothing changed
   workflow_dispatch:
 
 permissions:
@@ -28,7 +27,6 @@ concurrency:
 
 jobs:
   # On Linux (1/10 the cost of Mac minutes): decide whether to build, and run the gate.
-  # Scheduled runs build only when the app itself changed in the last day (docs and tests don't count).
   changes:
     if: vars.TESTFLIGHT_ENABLED == 'true'
     runs-on: ubuntu-latest

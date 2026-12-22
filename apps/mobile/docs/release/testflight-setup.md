@@ -1,6 +1,6 @@
 # Automated TestFlight: one-time setup (D-041)
 
-After this setup, `.github/workflows/testflight-daily.yml` builds the app on GitHub's Mac runner with Xcode and uploads it to TestFlight. It runs every weekday at 10:00 UTC when there are new commits, and whenever you run it by hand. **You don't need an Expo account, a Mac, or the command line.** Every step is in a browser.
+After this setup, `.github/workflows/testflight-daily.yml` builds the app on GitHub's Mac runner with Xcode and uploads it to TestFlight. It runs only when you start it by hand. **You don't need an Expo account, a Mac, or the command line.** Every step is in a browser.
 
 These identifiers are already set: bundle id `com.belevate.weekwell`, Apple team `9D78WTZAD8`, App Store Connect app `6815542789`.
 
@@ -35,7 +35,7 @@ Optional:
 ## 3. Switch it on and run it
 
 1. On the **Variables** tab, click **New repository variable**: name `TESTFLIGHT_ENABLED`, value `true`.
-2. Go to **Actions → TestFlight daily → Run workflow → Run workflow**.
+2. Go to **Actions → TestFlight → Run workflow → Run workflow**.
 3. A build takes about 20–40 minutes. When the run is green, Apple processes the build for another 5–30 minutes, and it appears in App Store Connect under **TestFlight**.
 
 ## 4. Install it on your phone
@@ -52,7 +52,7 @@ Send me the link to the failed run. I can read its log and fix the workflow. The
 
 ## Notes
 
-- **Cost:** GitHub bills Mac minutes at 10× the Linux rate on private repos. The free plan includes 2,000 minutes a month, so a 30-minute build uses about 300 of them. The workflow skips days with no new commits to save minutes. To build only by hand, delete the `schedule:` lines.
+- **Cost:** GitHub bills Mac minutes at 10× the Linux rate on private repos. The free plan includes 2,000 minutes a month, so a 30-minute build uses about 300 of them. The workflow has no schedule, so it only uses minutes when you run it.
 - **External testers** (friends outside your team) need Beta App Review, test information, a feedback email and a privacy policy URL (see `site/`).
 - **Expo account:** not needed. `eas.json` is kept only in case you ever want Expo's build service instead.
 - **Unverified:** the workflow was written without a Mac or an Apple account to test against. The first run is the real test.
