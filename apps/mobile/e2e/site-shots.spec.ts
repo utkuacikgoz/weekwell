@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { $, buildWeek, pickStore } from './helpers';
+import { $, buildWeek, pickStore, openGrocery } from './helpers';
 
 const OUT = '../../site/src/img';
 test.skip(!process.env.SITE_SHOTS, 'site screenshots only on demand');
@@ -37,7 +37,7 @@ test('week, meal, cooking, grocery, swap', async ({ page }) => {
   await page.waitForTimeout(2200);
   await shot(page, 'cook');
   await page.goto('/week?today=wed');
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await expect($(page, 'grocery-screen')).toBeVisible();
   await shot(page, 'grocery');
 });

@@ -4,7 +4,7 @@
  * swap + undo via the API, account deletion.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { $, onboard, closeShoppingPrompt } from './helpers';
+import { $, onboard, closeShoppingPrompt, openGrocery } from './helpers';
 
 async function signInAndPlan(page: Page, email: string) {
   await onboard(page, { query: 'today=wed' });
@@ -21,7 +21,7 @@ async function signInAndPlan(page: Page, email: string) {
 test('sign in, plan, and the server keeps the plan and grocery checks', async ({ page }) => {
   await signInAndPlan(page, `a${Date.now()}@example.com`);
   await expect($(page, 'price-chip')).toContainText('sample est.');
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await page.locator('[data-testid^="item-"]:visible').first().click();
   await expect($(page, 'checked-count')).toContainText('1 of');
   await page.waitForTimeout(1200); // list saves after a short debounce

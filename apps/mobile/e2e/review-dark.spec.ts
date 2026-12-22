@@ -2,7 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { audit } from './audit';
-import { $, buildWeek, findTimerStep, pickStore } from './helpers';
+import { $, buildWeek, findTimerStep, pickStore, openGrocery } from './helpers';
 
 const OUT = 'docs/review/v3/dark';
 const REVIEW = process.env.REVIEW === '1';
@@ -22,7 +22,7 @@ test('core screens in dark mode', async ({ page }) => {
   await $(page, 'meal-dinner_wed').click();
   await shot(page, '04-meal', 'start-cooking');
   await page.goBack();
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await page.locator('[data-testid^="item-"]:visible').first().click();
   await shot(page, '05-grocery-checked-toast', 'share-list');
   await $(page, 'price-about').click();

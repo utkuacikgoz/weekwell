@@ -42,6 +42,12 @@ export async function next(page: Page, step: 'week' | 'exclusions' | 'review') {
   await expect(page).toHaveURL(new RegExp(`/onboarding/${step}(\\?|$)`));
 }
 
+/** Open the grocery list from the week and wait for it (see `next` for why). */
+export async function openGrocery(page: Page) {
+  await $(page, 'open-grocery').click();
+  await expect(page).toHaveURL(/\/grocery(\?|$)/);
+}
+
 /** Setup 1 is a sentence (D-040 SB3): tap the store blank, then pick in the sheet, which closes on choice. */
 export async function pickStore(page: Page, store: 'trader_joes' | 'walmart' = 'trader_joes') {
   await $(page, 'store-pick').click();

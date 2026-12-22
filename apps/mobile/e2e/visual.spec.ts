@@ -13,7 +13,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
-import { $, buildWeek, onboard, pickStore } from './helpers';
+import { $, buildWeek, onboard, pickStore, openGrocery } from './helpers';
 import { audit as baseAudit } from './audit';
 
 const OUT = 'docs/review/screens';
@@ -62,7 +62,7 @@ for (const [width, fontScale] of COMBOS) {
       await expect($(page, 'swap-pending')).toBeVisible();
       await audit(page, name('13-meal-swapped'));
       await page.goBack();
-      await $(page, 'open-grocery').click();
+      await openGrocery(page);
       await audit(page, name('14-grocery'), { primary: 'share-list' });
       await page.locator('[data-testid^="item-"]:visible').first().click();
       await page.locator('[data-testid^="item-"]:visible').nth(1).click();
@@ -116,7 +116,7 @@ test.describe('states at 390', () => {
       await buildWeek(page, { query: `prices=${prices}` });
       await audit(page, `${file}@390w-100`, { primary: 'open-grocery' });
       if (prices === 'partial') {
-        await $(page, 'open-grocery').click();
+        await openGrocery(page);
         await audit(page, `27b-grocery-prices-partial@390w-100`, { primary: 'share-list' });
       }
     });

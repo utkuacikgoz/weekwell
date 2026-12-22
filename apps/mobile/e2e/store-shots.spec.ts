@@ -10,7 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { $, buildWeek, pickStore } from './helpers';
+import { $, buildWeek, pickStore, openGrocery } from './helpers';
 
 test.skip(!process.env.SITE_SHOTS, 'store screenshots only on demand');
 
@@ -53,7 +53,7 @@ async function captureAll(page: Page): Promise<string[]> {
   for (const d of ['mon', 'tue', 'wed']) await piece(`row-${d}`, $(page, `meal-dinner_${d}`));
   await piece('budget-line', $(page, 'budget-line'));
 
-  await $(page, 'open-grocery').click();
+  await openGrocery(page);
   await expect($(page, 'grocery-screen')).toBeVisible();
   await shot('grocery');
   const items = page.getByTestId(/^item-/u).filter({ visible: true });
