@@ -19,6 +19,17 @@ const ACCEPTED = {
   // fixed version is ESM-only and query-string 7 require()s it, so the fix is expo-router 58.
   // Remove this entry with the Expo SDK 58 upgrade. Added 2026-12-20.
   'https://github.com/advisories/GHSA-qr28-fpjm-wq7f': 'decode-uri-component in expo-router 57 on-device URL parsing; fixed by SDK 58',
+  // plist <5.0.1 (recursion in the binary plist parser): only reached through Expo's config plugins →
+  // xcode → simple-plist, which read the iOS project's own plist files on the build machine. Not in
+  // the app bundle. No fix in Expo SDK 58 either (xcode 4 / simple-plist 1.3.1 still want plist 3).
+  // Added 2026-12-22.
+  'https://github.com/advisories/GHSA-rwwr-mcmf-whxp': 'plist in Expo build tooling only',
+  // domutils <=4.0.2 (CPU use on deeply nested or wide documents): reached through react-native-svg →
+  // css-select 5, which only runs when SvgXml/SvgCss parse SVG markup from a string. The app draws
+  // SVGs as components and never parses markup, so this code doesn't run. The fixed domutils needs
+  // css-select 7, which react-native-svg doesn't use yet. Added 2026-12-22.
+  'https://github.com/advisories/GHSA-42h4-gpjh-8xhf': 'domutils in react-native-svg CSS parsing, unused by the app',
+  'https://github.com/advisories/GHSA-67qx-9g9r-35qr': 'domutils in react-native-svg CSS parsing, unused by the app',
 };
 
 let raw;
@@ -38,7 +49,7 @@ for (const [name, v] of Object.entries(report.vulnerabilities ?? {})) {
     (ACCEPTED[via.url] ? accepted : blocking).push(`${via.severity} ${name}: ${via.title} (${via.url})`);
   }
 }
-for (const line of new Set(accepted)) console.log(`accepted  ${line} — ${ACCEPTED[line.match(/\((.*)\)$/)[1]]}`);
+for (const line of new Set(accepted)) console.log(`accepted  ${line} — ${ACCEPTED[line.match(/\((https:[^()]*)\)$/)[1]]}`);
 if (blocking.length) {
   for (const line of new Set(blocking)) console.error(`BLOCKING  ${line}`);
   process.exit(1);
