@@ -52,7 +52,7 @@ Send me the link to the failed run. I can read its log and fix the workflow. The
 
 ## Notes
 
-- **Cost:** GitHub bills Mac minutes at 10× the Linux rate on private repos. The free plan includes 2,000 minutes a month, so a 30-minute build uses about 300 of them. The workflow has no schedule, so it only uses minutes when you run it.
+- **Cost:** GitHub bills Mac minutes at 10× the Linux rate on private repos. The free plan includes 2,000 minutes a month, and a build takes 15–22 Mac minutes, so each one uses about 150–220 of them. The workflow has no schedule, so it only uses minutes when you run it. If the commit you run it on was already uploaded, it stops before the Mac starts; tick **force** to build it again (for example, after changing a secret). A build that hangs is stopped after 35 minutes.
 - **External testers** (friends outside your team) need Beta App Review, test information, a feedback email and a privacy policy URL (see `site/`).
 - **Expo account:** not needed. `eas.json` is kept only in case you ever want Expo's build service instead.
 - **Unverified:** the workflow was written without a Mac or an Apple account to test against. The first run is the real test.
