@@ -17,9 +17,15 @@ name: TestFlight
 # Manual only: Actions, TestFlight, Run workflow. The daily schedule was removed.
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: Build even if this commit was already uploaded
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read # to look up earlier uploads of the same commit
 
 concurrency:
   group: testflight
@@ -35,16 +41,22 @@ jobs:
       build: ${{ steps.check.outputs.build }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 100
+      # Mac minutes bill at 10x Linux (a build is ~20 of them), so never upload the same commit twice
+      # by accident. A run queued behind another for the same commit sees it here once it finishes.
       - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
         run: |
-          changed=$(git log --since='26 hours ago' --format=%H -1 -- apps/mobile packages/domain package.json package-lock.json ':!apps/mobile/docs' ':!apps/mobile/e2e' ':!apps/mobile/test')
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -n "$changed" ]; then
-            echo "build=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "No app changes in the last day; skipping the build."
+          uploaded=""
+          for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/testflight-daily.yml/runs?head_sha=$GITHUB_SHA&status=success&per_page=20" --jq '.workflow_runs[].id'); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '.jobs[] | select(.name == "build" and .conclusion == "success") | .name' | grep -q .; then uploaded=$run; break; fi
+          done
+          if [ -n "$uploaded" ] && [ "$FORCE" != "true" ]; then
+            echo "::notice::Commit ${GITHUB_SHA:0:7} was already uploaded by run $uploaded. Skipping the Mac build; tick 'force' to build it again."
             echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-node@v4
         if: steps.check.outputs.build == 'true'
@@ -59,7 +71,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.build == 'true'
     runs-on: macos-latest
-    timeout-minutes: 60
+    # Builds take 15-22 minutes. A hung one stops here instead of burning up to 60 Mac minutes (600 billed).
+    timeout-minutes: 35
     env:
       CI: '1'
       TEAM_ID: 9D78WTZAD8
