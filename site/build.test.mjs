@@ -84,6 +84,8 @@ test('every screenshot ships as WebP in a picture, and only one image is high pr
 test('Vercel Web Analytics loads from the same origin, which the CSP allows', () => {
   const csp = JSON.parse(readFileSync(join(here, '../vercel.json'), 'utf8')).headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
   assert.match(csp, /script-src 'self'(;|$)/);
+  // BuildHop shows the landing page in an iframe preview; nobody else may frame it.
+  assert.match(csp, /frame-ancestors 'self' https:\/\/buildhop\.io https:\/\/www\.buildhop\.io(;|$)/);
   for (const f of pages) {
     const scripts = [...head[f].html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"/g)].map((m) => m[1]);
     assert.deepEqual(scripts, ['/_vercel/insights/script.js'], f);
