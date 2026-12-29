@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { $, buildWeek, pickStore, openGrocery } from './helpers';
+import { $, buildWeek, next, pickStore, openGrocery } from './helpers';
 
 const OUT = '../../site/src/img';
 test.skip(!process.env.SITE_SHOTS, 'site screenshots only on demand');
@@ -24,7 +24,7 @@ test('setup sentence', async ({ page }) => {
 });
 
 test('week, meal, cooking, grocery, swap', async ({ page }) => {
-  await buildWeek(page, { budget: 100, household: '2', query: 'today=wed' });
+  await buildWeek(page, { budget: 120, household: '2', query: 'today=wed' });
   await shot(page, 'week');
   await $(page, 'meal-dinner_wed').click();
   await expect($(page, 'meal-name')).toBeVisible();
@@ -46,8 +46,8 @@ test('leave foods out', async ({ page }) => {
   await page.goto('/onboarding');
   await $(page, 'start').click();
   await pickStore(page);
-  await $(page, 'continue').click();
-  await $(page, 'continue').click();
+  await next(page, 'week');
+  await next(page, 'exclusions');
   await $(page, 'exclusion-dairy').click();
   await $(page, 'exclusion-nuts').click();
   await shot(page, 'exclusions');

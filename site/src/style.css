@@ -59,21 +59,43 @@ main.landing > section { max-width: 1120px; margin-inline: auto; padding-inline:
 .device img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; padding-block: 40px 72px; }
-.hero h1 { font-size: clamp(44px, 7vw, 84px); line-height: .94; margin: 0 0 22px; }
+.hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: .94; margin: 0 0 22px; }
 .trust { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 15px; font-weight: 600; }
 .trust li { max-width: none; display: flex; align-items: center; gap: 8px; }
 .trust li::before { content: ''; width: 8px; height: 8px; background: var(--sun); }
-.hero-art { position: relative; min-height: 560px; }
+.hero-art { position: relative; min-height: 620px; }
 .sunspot { position: absolute; width: 64%; aspect-ratio: 1; left: -8%; bottom: -2%; border-radius: 50%; background: var(--sun); opacity: .95; }
-.hero-art .device { position: absolute; width: 56%; }
-.hero-art .front { left: 6%; top: 0; transform: rotate(-4deg); z-index: 2; }
-.hero-art .back { right: 0; top: 70px; transform: rotate(5deg); }
+.hero-art .phone { position: absolute; right: 2%; top: 0; width: 54%; transform: rotate(4deg); }
 
-.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding-block: 0 !important; }
-.strip p { margin: 0; padding: 22px 20px; text-align: center; font-weight: 600; color: var(--muted); max-width: none; }
-.strip p:nth-child(1) { background: var(--b1); } .strip p:nth-child(2) { background: var(--b2); } .strip p:nth-child(3) { background: var(--b3); } .strip p:nth-child(4) { background: var(--b4); }
-.strip p { color: #fff; }
-.strip b { display: block; font: 800 44px/1 var(--display); color: #fff; }
+/* The week as a till receipt: the page's one claim, in the form people check it. */
+.receipt { --paper: #F6F7F1; --print: #173F2D; position: absolute; left: 0; bottom: 0; z-index: 2; width: min(384px, 76%); margin: 0; padding: 20px 20px 18px; background: var(--paper); color: var(--print); font: 500 13px/1.35 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; transform: rotate(-3deg); box-shadow: 0 30px 60px -24px rgba(0,0,0,.6); }
+.receipt::after { content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px; background: conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, transparent 0) 0 0 / 14px 100%; transform: scaleY(-1); }
+.receipt p, .receipt li { max-width: none; }
+.r-head { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px dashed currentColor; display: grid; gap: 2px; }
+.r-head b { font: 800 20px/1 var(--display); text-transform: uppercase; letter-spacing: -0.01em; }
+.r-head span { font-size: 12px; }
+.r-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.r-lines li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
+.r-lines .day { justify-self: start; padding: 1px 5px; color: #fff; font-weight: 700; font-size: 11px; text-transform: uppercase; }
+.r-lines .d1 .day { background: var(--b1); } .r-lines .d2 .day { background: var(--b2); } .r-lines .d3 .day { background: var(--b3); } .r-lines .d4 .day { background: var(--b4); } .r-lines .d5 .day { background: var(--b5); }
+.r-lines .lunch .day { color: var(--print); padding-inline: 0; }
+.r-lines .amt { font-variant-numeric: tabular-nums; font-weight: 700; }
+.r-total, .r-under { margin: 0; display: flex; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
+.r-total { margin-top: 12px; padding-top: 10px; border-top: 1px dashed currentColor; text-transform: uppercase; }
+.r-total b { font: 800 30px/1 var(--display); }
+.r-under { margin-top: 6px; padding: 6px 8px; background: var(--sun); text-transform: uppercase; font-weight: 700; }
+.r-under b { font: 800 22px/1 var(--display); }
+.receipt figcaption { margin-top: 12px; font-size: 11px; line-height: 1.4; }
+
+/* Shared ingredients, in the app's day colours. Numbers come from the same week as the receipt. */
+.shared { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding-block: 40px 24px; }
+.shared h2 { margin: 0 0 12px; font-size: clamp(30px, 4.2vw, 48px); }
+.shared-copy p:not(.kicker) { color: var(--muted); font-size: 19px; margin: 0; }
+.uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.uses li { max-width: none; padding: 22px 20px; font-weight: 600; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
+.uses b { font: 800 52px/1 var(--display); }
+.uses span { grid-column: 1 / -1; margin-top: 6px; font: 800 20px/1.1 var(--display); text-transform: uppercase; }
+.uses .d1 { background: var(--b1); } .uses .d2 { background: var(--b2); } .uses .d3 { background: var(--b3); } .uses .d4 { background: var(--b4); }
 
 .steps { padding-block: 88px 24px; }
 .steps h2, .pricing h2, .faq h2 { margin-top: 0; }
@@ -90,6 +112,15 @@ main.landing > section { max-width: 1120px; margin-inline: auto; padding-inline:
 .feature h2 { font-size: clamp(30px, 4.2vw, 48px); margin: 0 0 16px; }
 .feature p:not(.kicker) { font-size: 19px; color: var(--muted); }
 .feature + .feature { border-top: 1px solid var(--rule); }
+/* The day colours carry on down the page: one band per section heading. */
+.feature h2::before, .pricing h2::before, .faq h2::before { content: ''; display: block; width: 56px; height: 8px; margin-bottom: 18px; background: var(--b2); }
+.feature.flip h2::before { background: var(--b4); }
+#f-out::before { background: var(--b1); }
+.pricing h2::before { background: var(--sun); }
+.faq h2::before { background: var(--b5); }
+/* The swap sheet, cropped to the part that matters. */
+.feature .device.sheet { aspect-ratio: 390 / 560; }
+.device.sheet img { object-position: bottom; }
 
 .pricing { padding-block: 88px; }
 .pricing .sub { color: var(--muted); font-size: 19px; margin: 0 0 28px; }
@@ -104,7 +135,8 @@ main.landing > section { max-width: 1120px; margin-inline: auto; padding-inline:
 .tag { position: absolute; top: -14px; right: 20px; background: var(--sun); color: var(--deep); font-weight: 700; font-size: 13px; padding: 4px 10px; text-transform: uppercase; letter-spacing: .06em; }
 .pricing .fine { color: var(--muted); font-size: 14px; margin-top: 20px; }
 
-.faq { padding-block: 24px 88px; max-width: 820px !important; }
+.faq { padding-block: 24px 88px; }
+.faq details { max-width: 820px; }
 .faq details { border-top: 1px solid var(--rule); }
 .faq details:last-child { border-bottom: 1px solid var(--rule); }
 .faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; font-weight: 700; font-size: 19px; position: relative; }
@@ -123,12 +155,13 @@ footer nav a { font-size: 14px; }
 @media (max-width: 900px) {
   .hero, .feature { grid-template-columns: 1fr; gap: 36px; }
   .feature.flip .device { order: 0; }
-  .hero-art { min-height: 0; aspect-ratio: 1 / 1.3; max-width: 460px; width: 100%; justify-self: center; }
-  .hero-art .device { width: 52%; }
-  .hero-art .back { top: 10%; }
+  .hero-art { min-height: 0; max-width: 460px; width: 100%; justify-self: center; display: grid; justify-items: center; padding-bottom: 12px; }
+  .hero-art .phone { position: relative; right: auto; width: 60%; justify-self: end; margin-right: 4%; }
+  .receipt { position: relative; justify-self: start; width: min(360px, 94%); margin: -52% 0 0 6px; padding: 16px 14px 14px; font-size: 12px; transform: rotate(-2deg); }
+  .r-lines li { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 6px; }
+  .shared { grid-template-columns: 1fr; gap: 28px; }
   .steps ol, .plans { grid-template-columns: 1fr; }
   .steps .device.small { width: 62%; }
-  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plans { gap: 24px; }
 }
 @media (max-width: 640px) {
