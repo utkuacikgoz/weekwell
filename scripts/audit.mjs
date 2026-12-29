@@ -9,15 +9,6 @@ import { execFileSync } from 'node:child_process';
 
 /** Advisory URL → why it doesn't reach users. */
 const ACCEPTED = {
-  // node-forge (every version, no fix yet): only reached through expo → @expo/cli →
-  // @expo/code-signing-certificates, the build tooling that signs update manifests. It runs on the
-  // build machine and is not in the app bundle; Weekwell doesn't use signed EAS Updates. Added 2026-10-02.
-  'https://github.com/advisories/GHSA-86w9-cpqp-85rv': 'node-forge in Expo build tooling only',
-  // plist <5.0.1 (recursion in the binary plist parser): only reached through Expo's config plugins →
-  // xcode → simple-plist, which read the iOS project's own plist files on the build machine. Not in
-  // the app bundle. No fix in Expo SDK 58 either (xcode 4 / simple-plist 1.3.1 still want plist 3).
-  // Added 2026-12-22.
-  'https://github.com/advisories/GHSA-rwwr-mcmf-whxp': 'plist in Expo build tooling only',
   // domutils <=4.0.2 (CPU use on deeply nested or wide documents): reached through react-native-svg →
   // css-select 5, which only runs when SvgXml/SvgCss parse SVG markup from a string. The app draws
   // SVGs as components and never parses markup, so this code doesn't run. The fixed domutils needs
