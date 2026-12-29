@@ -102,3 +102,16 @@ test('the site sends visitors to the App Store, with a smart banner on every pag
   const app = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((n) => n['@type'] === 'MobileApplication');
   assert.equal(app.downloadUrl, appStoreUrl);
 });
+
+test('the hero receipt adds up', () => {
+  const html = head['index.html'].html;
+  const receipt = html.match(/<figure class="receipt"[\s\S]*?<\/figure>/)[0];
+  const dollars = (re) => [...receipt.matchAll(re)].map((m) => Number(m[1]));
+  const lines = dollars(/<span class="amt">\$(\d+)<\/span>/g);
+  const [total] = dollars(/class="r-total"><span>[^<]+<\/span><b>\$(\d+)<\/b>/g);
+  const [under] = dollars(/class="r-under"><span>[^<]+<\/span><b>\$(\d+)<\/b>/g);
+  const [budget] = dollars(/\$(\d+) budget/g);
+  assert.equal(lines.length, 7, 'five dinners and two lunch preps');
+  assert.equal(lines.reduce((a, b) => a + b, 0), total);
+  assert.equal(budget - total, under);
+});

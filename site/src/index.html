@@ -1,8 +1,8 @@
 <section class="hero">
   <div class="hero-copy">
-    <p class="kicker">Weeknight dinners, sorted</p>
-    <h1>Five dinners. <span class="sun">One grocery list.</span> Done.</h1>
-    <p class="lede">Tell Weekwell where you shop, what you spend and how long you want to cook. It plans your dinners and work lunches, then builds one grocery list with estimated prices for your store.</p>
+    <p class="kicker">For Trader Joe’s and Walmart shoppers</p>
+    <h1>This week’s dinners, <span class="sun">priced before you shop.</span></h1>
+    <p class="lede">Tell Weekwell your store, your budget and how long you want to cook. It plans five dinners and your work lunches, then writes one grocery list with an estimated price on every line.</p>
     <div class="ctas">
       <a class="cta" href="{{appStoreUrl}}?ct=site-hero">Download on the App Store</a>
       <a class="cta ghost" href="#how">See how it works</a>
@@ -15,16 +15,37 @@
   </div>
   <div class="hero-art">
     <div class="sunspot" aria-hidden="true"></div>
-    <figure class="device back"><img src="/img/grocery.jpg" width="390" height="844" alt="The grocery list: items grouped by aisle, each with how much to buy and an estimated price."></figure>
-    <figure class="device front"><img src="/img/week.jpg" width="390" height="844" alt="Your week in Weekwell: tonight’s dinner on top, then each weekday’s dinner with its time, protein and cost." fetchpriority="high"></figure>
+    <figure class="device phone"><img src="/img/week.jpg" width="390" height="844" alt="The same week in Weekwell: tonight’s dinner on top, then each weekday’s dinner with its time, protein and cost." fetchpriority="high"></figure>
+    <figure class="receipt" aria-labelledby="receipt-cap">
+      <p class="r-head"><b>Weekwell</b><span>Trader Joe’s · 2 people · $120 budget</span></p>
+      <ol class="r-lines">
+        <li class="d1"><span class="day">Mon</span><span class="dish">Sheet-pan chicken fajitas</span><span class="amt">$11</span></li>
+        <li class="d2"><span class="day">Tue</span><span class="dish">Chicken shawarma with pita</span><span class="amt">$12</span></li>
+        <li class="d3"><span class="day">Wed</span><span class="dish">Coconut red curry cod</span><span class="amt">$19</span></li>
+        <li class="d4"><span class="day">Thu</span><span class="dish">Lemon salmon with quinoa</span><span class="amt">$16</span></li>
+        <li class="d5"><span class="day">Fri</span><span class="dish">Steak fajita rice bowls</span><span class="amt">$17</span></li>
+        <li class="lunch"><span class="day">Lunch</span><span class="dish">Chicken salad wraps, 6</span><span class="amt">$20</span></li>
+        <li class="lunch"><span class="day">Lunch</span><span class="dish">Lemon chicken quinoa bowls, 4</span><span class="amt">$17</span></li>
+      </ol>
+      <p class="r-total"><span>Estimated total</span><b>$112</b></p>
+      <p class="r-under"><span>Under budget</span><b>$8</b></p>
+      <figcaption id="receipt-cap">A real week Weekwell planned for two at Trader Joe’s. Prices are estimates and can differ at the register.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="strip" aria-label="What a week looks like">
-  <p><b>5</b> dinners</p>
-  <p><b>2</b> lunch preps</p>
-  <p><b>1</b> grocery list</p>
-  <p><b>0</b> spreadsheets</p>
+<section class="shared" aria-labelledby="shared-title">
+  <div class="shared-copy">
+    <p class="kicker">Less goes to waste</p>
+    <h2 id="shared-title">One bag of spinach. Four meals.</h2>
+    <p>Weekwell picks recipes that share ingredients, so what you buy for Monday gets used up by Friday. From the same week:</p>
+  </div>
+  <ul class="uses">
+    <li class="d1"><b>4</b> meals<span>Baby spinach</span></li>
+    <li class="d2"><b>4</b> meals<span>Lemons</span></li>
+    <li class="d3"><b>3</b> meals<span>Bell peppers</span></li>
+    <li class="d4"><b>3</b> meals<span>Cucumbers</span></li>
+  </ul>
 </section>
 
 <section class="steps" id="how" aria-labelledby="how-title">
@@ -35,8 +56,8 @@
       <div><span class="num">1</span><b>Say it in one sentence</b><p>“I shop at Trader Joe’s and spend about $80 a week.” Add how long you want to cook, who’s eating and what to leave out.</p></div>
     </li>
     <li>
-      <figure class="device small"><img src="/img/week.jpg" width="390" height="844" alt="The planned week, one colour band per day." loading="lazy"></figure>
-      <div><span class="num">2</span><b>Get your week</b><p>Five dinners and two lunch preps that share ingredients, so less goes to waste. Every dinner shows its time, protein and cost.</p></div>
+      <figure class="device small"><img src="/img/meal.jpg" width="390" height="844" alt="One dinner: coconut red curry cod, 25 minutes, 36 g protein, serves 2, with its ingredients." loading="lazy"></figure>
+      <div><span class="num">2</span><b>Get your week</b><p>Five dinners and two lunch preps. Every dinner shows its time, protein and cost, and opens to the full recipe.</p></div>
     </li>
     <li>
       <figure class="device small"><img src="/img/grocery.jpg" width="390" height="844" alt="One grocery list, grouped by aisle." loading="lazy"></figure>
@@ -46,7 +67,7 @@
 </section>
 
 <section class="feature" aria-labelledby="f-swap">
-  <figure class="device"><img src="/img/swap.jpg" width="390" height="844" alt="Choosing a swap: three alternative dinners, each with its cooking time and price difference." loading="lazy"></figure>
+  <figure class="device sheet"><img src="/img/swap.jpg" width="390" height="844" alt="Choosing a swap: three alternative dinners, each with its cooking time and price difference." loading="lazy"></figure>
   <div>
     <p class="kicker">Swap any meal</p>
     <h2 id="f-swap">Not feeling Tuesday? Pick from three.</h2>
