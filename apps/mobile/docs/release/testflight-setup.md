@@ -20,16 +20,16 @@ These identifiers are already set: bundle id `com.belevate.weekwell`, Apple team
 
 In GitHub, open the **weekwell** repo, then **Settings → Secrets and variables → Actions**.
 
-On the **Secrets** tab, click **New repository secret** three times:
+On the **Secrets** tab, click **New repository secret** four times:
 
 | Name | Value |
 |---|---|
 | `ASC_API_KEY_P8` | The whole contents of the `.p8` file. Open it in a text editor and copy everything, including the `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` lines. |
 | `ASC_KEY_ID` | The Key ID. |
 | `ASC_ISSUER_ID` | The Issuer ID. |
+| `REVENUECAT_IOS_KEY` | RevenueCat's public iOS key (starts `appl_`, see `revenuecat-setup.md`). The run stops without it: a build without it would use the on-device test store, which unlocks paid features for free. |
 
 Optional:
-- Secret `REVENUECAT_IOS_KEY`: RevenueCat's public iOS key (starts `appl_`, see `revenuecat-setup.md`). Without it, the build uses the test store and nobody is charged.
 - Variable `SITE_URL`: the address of the privacy and terms site. The paywall links to it.
 
 ## 3. Switch it on and run it

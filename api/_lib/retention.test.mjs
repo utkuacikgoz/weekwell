@@ -7,7 +7,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { MESSAGES, PRODUCTS, handleRetentionRequest, oidDer, signPromotionalOffer, verifyAppleJws } from './retention.mjs';
+import { APPLE_ROOT_CA_G3_SHA256, MESSAGES, PRODUCTS, handleRetentionRequest, loadRetentionConfig, oidDer, signPromotionalOffer, verifyAppleJws } from './retention.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'retention-'));
 const ssl = (...args) => execFileSync('openssl', args, { cwd: dir, stdio: 'pipe' });
@@ -136,4 +136,8 @@ test('message text fits Apple limits (header 66, body 144)', () => {
   for (const m of Object.values(MESSAGES)) {
     assert.ok(m.header.length <= 66 && m.body.length <= 144, m.id);
   }
+});
+
+test('the pinned root is always Apple Root CA G3; no environment variable can replace it', () => {
+  assert.equal(loadRetentionConfig({ APPLE_ROOT_SHA256_OVERRIDE: ROOT }).rootSha256, APPLE_ROOT_CA_G3_SHA256);
 });

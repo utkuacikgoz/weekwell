@@ -127,7 +127,9 @@ export function loadRetentionConfig(env = process.env) {
     // Vercel env vars keep newlines; "\n" escapes also work.
     privateKey: (env.APPLE_IAP_PRIVATE_KEY || '').replace(/\\n/gu, '\n'),
     offerIdentifier: env.RETENTION_OFFER_ID || '',
-    rootSha256: env.APPLE_ROOT_SHA256_OVERRIDE || APPLE_ROOT_CA_G3_SHA256,
+    // Always Apple's root. Tests pass their own root to verifyAppleJws/handleRetentionRequest directly;
+    // there is deliberately no environment variable that can swap the pinned root in production.
+    rootSha256: APPLE_ROOT_CA_G3_SHA256,
   };
   return { ...config, ready: Boolean(config.appAppleId && config.keyId && config.issuerId && config.privateKey && config.offerIdentifier) };
 }
