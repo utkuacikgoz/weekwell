@@ -1,5 +1,10 @@
 # Weekwell changelog
 
+## 1.0.3 (not yet released)
+
+- Same app as 1.0.2, with no changes you would see. It adds the dependency fixes made after the last 1.0.2 build (the node-forge security advisory and in-range package updates).
+- The rating prompt is limited to once per app version, so a tester who saw it on 1.0.2 can see it once more on 1.0.3.
+
 ## 1.0.2 (not yet released)
 
 - Built on Expo SDK 58 (React Native 0.88, React 19.3), with dependency updates across the app, API and domain packages.
