@@ -11,6 +11,7 @@
 <li>If you tap “Find my nearest store”, your phone uses your location once to search Apple Maps. Only the store it finds is saved, on your phone. We never receive or store your location.</li>
 <!--server--><li>If you use the app without an account, that information stays on your phone.</li>
 <li>If you sign in, we keep it on our servers so it’s on all your devices. We store a keyed hash of your email address, not the address itself.</li><!--/server-->
+<li>On this website we count page views without cookies, and we never identify you. Fonts are served from our own site, not Google.</li>
 <li>We don’t sell your personal information, share it for targeted advertising, or track you across other apps and websites.</li>
 <!--device--><li>You can delete everything from the app at any time: Settings → Delete my data.</li><!--/device--><!--server--><li>You can delete your account and everything in it from the app at any time.</li><!--/server-->
 </ul>
@@ -36,6 +37,8 @@
 <tr><td>Security logs</td><td>Request time, request id, error type</td><td>To keep the service working and secure</td><td>Our servers. Logs never include your email, codes, tokens, or foods you leave out.</td></tr><!--/server-->
 </tbody>
 </table>
+<h3>On this website</h3>
+<p>Vercel, which hosts weekwell.pro, receives your IP address to deliver each page, as any web host does. We use Vercel Web Analytics to count page views. It uses no cookies and doesn’t identify you: it records the page you visited, the site that sent you, your country, and your browser and device type. Our fonts are served from our own site, so loading a page doesn’t send anything to Google.</p>
 <p>We don’t collect or store your location. When you tap “Find my nearest store”, your phone sends its approximate position to Apple Maps to search for stores, under Apple’s privacy policy; it isn’t sent to us. We don’t collect your contacts, photos, microphone, or payment card details. Apple handles payments; we never see your card.</p>
 
 <h2>How we use information</h2>
@@ -46,6 +49,7 @@
 <ul>
 <!--server--><li><strong>Resend</strong>: delivers your sign-in code email (your email address and the code).</li><!--/server-->
 <li><strong>RevenueCat</strong>: manages subscriptions (<!--device-->a random app id<!--/device--><!--server-->your account id<!--/server--> and purchase and subscription records from the App Store).</li>
+<li><strong>Vercel</strong>: hosts this website and counts page views (see “On this website” above).</li>
 <li><strong>Apple</strong>: processes payments and subscriptions, and runs the Apple Maps search when you ask for your nearest store, under Apple’s own privacy policy.</li>
 <!--server--><li><strong>{{hostingProvider}}</strong>: hosts our servers and database.</li><!--/server-->
 </ul>

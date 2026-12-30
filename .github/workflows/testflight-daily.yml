@@ -4,8 +4,8 @@
 # Switched off until these are set (apps/mobile/docs/release/testflight-setup.md):
 #   repo secrets   ASC_API_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID  (App Store Connect API key, Admin role)
 #   repo variable  TESTFLIGHT_ENABLED = true
+#   repo secret    REVENUECAT_IOS_KEY   (public appl_ key; the run stops without it)
 # Optional:
-#   repo secret    REVENUECAT_IOS_KEY   (public appl_ key; without it the build uses the mock store)
 #   repo variable  SITE_URL             (privacy/terms site, shown on the paywall)
 #
 # Identifiers (D-030): com.belevate.weekwell, team 9D78WTZAD8, ASC app 6815542789.
@@ -63,6 +63,24 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Shows the RevenueCat key's type and length only (never the key). TestFlight and the App Store
+      # need RevenueCat's App Store public key (appl_…); a test_ key or a secret sk_ key breaks purchases.
+      # Without a key the app falls back to the on-device test store, which unlocks paid features for
+      # free, so a missing key stops the run here, on Linux, before any Mac minutes are spent.
+      - name: RevenueCat key check
+        if: steps.check.outputs.build == 'true'
+        env:
+          EXPO_PUBLIC_REVENUECAT_IOS_KEY: ${{ secrets.REVENUECAT_IOS_KEY }}
+        run: |
+          k="$EXPO_PUBLIC_REVENUECAT_IOS_KEY"
+          trimmed="$(printf '%s' "$k" | tr -d '[:space:]\"'"'"'')"
+          echo "RevenueCat key: prefix=${trimmed:0:5} length=${#trimmed} (raw length ${#k})"
+          [ "$trimmed" = "$k" ] || echo "::warning::REVENUECAT_IOS_KEY has spaces, newlines or quotes around it. Re-save it with only the key."
+          case "$trimmed" in
+            appl_*) ;;
+            "") echo "::error::REVENUECAT_IOS_KEY is empty. Without it the build would use the test store and unlock paid features for free. Add the secret (apps/mobile/docs/release/testflight-setup.md)."; exit 1 ;;
+            *) echo "::error::REVENUECAT_IOS_KEY must be RevenueCat's App Store public key (starts appl_), found prefix ${trimmed:0:5}."; exit 1 ;;
+          esac
       # Never upload a build that fails the gate.
       - if: steps.check.outputs.build == 'true'
         run: npm ci --prefer-offline --no-audit --no-fund && npm run typecheck && npm run lint && npm test
@@ -85,19 +103,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
-      # Shows the RevenueCat key's type and length only (never the key). TestFlight and the App Store
-      # need RevenueCat's App Store public key (appl_…); a test_ key or a secret sk_ key breaks purchases.
-      - name: RevenueCat key check
-        run: |
-          k="$EXPO_PUBLIC_REVENUECAT_IOS_KEY"
-          trimmed="$(printf '%s' "$k" | tr -d '[:space:]\"'"'"'')"
-          echo "RevenueCat key: prefix=${trimmed:0:5} length=${#trimmed} (raw length ${#k})"
-          [ "$trimmed" = "$k" ] || echo "::warning::REVENUECAT_IOS_KEY has spaces, newlines or quotes around it. Re-save it with only the key."
-          case "$trimmed" in
-            appl_*) ;;
-            "") echo "::warning::REVENUECAT_IOS_KEY is empty: this build uses the test purchase flow." ;;
-            *) echo "::error::REVENUECAT_IOS_KEY must be RevenueCat's App Store public key (starts appl_), found prefix ${trimmed:0:5}."; exit 1 ;;
-          esac
 
       - name: App Store Connect API key
         env:
